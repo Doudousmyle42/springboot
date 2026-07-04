@@ -1,0 +1,89 @@
+<!doctype html>
+<html lang="fr" xmlns:th="http://www.thymeleaf.org">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Nouvelle Assurance</title>
+    <link th:href="@{/webjars/bootstrap/5.3.3/css/bootstrap.min.css}" rel="stylesheet">
+</head>
+<body>
+<div th:insert="~{fragments/navbar :: navbar}"></div>
+<div class="container mt-5">
+    <div class="row justify-content-center">
+        <div class="col-md-6">
+            <div class="card shadow">
+                <div class="card-header bg-success text-white">
+                    <h4 class="mb-0">Nouvelle Assurance</h4>
+                </div>
+                <div class="card-body">
+                    <form th:action="@{/assurance}" th:object="${assurance}" method="post">
+
+                        <!-- Nom Client -->
+                        <div class="mb-3">
+                            <label class="form-label fw-bold">Nom du client *</label>
+                            <input type="text"
+                                   th:field="*{nomClient}"
+                                   class="form-control"
+                                   th:classappend="${#fields.hasErrors('nomClient')} ? 'is-invalid'"
+                                   placeholder="Ex: Moustapha Diallo">
+                            <div class="invalid-feedback"
+                                 th:if="${#fields.hasErrors('nomClient')}"
+                                 th:errors="*{nomClient}"></div>
+                        </div>
+
+                        <!-- Numéro -->
+                        <div class="mb-3">
+                            <label class="form-label fw-bold">Numéro *</label>
+                            <input type="text"
+                                   th:field="*{numero}"
+                                   class="form-control"
+                                   th:classappend="${#fields.hasErrors('numero')} ? 'is-invalid'"
+                                   placeholder="Ex: ASS-2024-001">
+                            <div class="invalid-feedback"
+                                 th:if="${#fields.hasErrors('numero')}"
+                                 th:errors="*{numero}"></div>
+                        </div>
+
+                        <!-- Montant -->
+                        <div class="mb-3">
+                            <label class="form-label fw-bold">Montant (FCFA) *</label>
+                            <input type="number"
+                                   step="0.01"
+                                   th:field="*{montant}"
+                                   class="form-control"
+                                   th:classappend="${#fields.hasErrors('montant')} ? 'is-invalid'"
+                                   placeholder="Ex: 150000">
+                            <div class="invalid-feedback"
+                                 th:if="${#fields.hasErrors('montant')}"
+                                 th:errors="*{montant}"></div>
+                        </div>
+
+                        <!-- Type d'assurance (relation) -->
+                        <div class="mb-3">
+                            <label class="form-label fw-bold">Type d'assurance *</label>
+                            <select th:field="*{type}"
+                                    class="form-select"
+                                    th:classappend="${#fields.hasErrors('type')} ? 'is-invalid'">
+                                <option value="">-- Choisir un type --</option>
+                                <option th:each="t : ${types}"
+                                        th:value="${t.id}"
+                                        th:text="${t.libelle}">
+                                </option>
+                            </select>
+                            <div class="invalid-feedback"
+                                 th:if="${#fields.hasErrors('type')}"
+                                 th:errors="*{type}"></div>
+                        </div>
+
+                        <div class="d-flex gap-2">
+                            <button type="submit" class="btn btn-success">✔ Enregistrer</button>
+                            <a th:href="@{/assurance}" class="btn btn-outline-secondary">✖ Annuler</a>
+                        </div>
+                    </form>
+                </div>
+            </div>
+        </div>
+    </div>
+</div>
+</body>
+</html>
